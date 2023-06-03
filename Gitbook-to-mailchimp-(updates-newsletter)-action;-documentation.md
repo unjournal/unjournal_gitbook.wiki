@@ -23,7 +23,7 @@ Developer: Fernando Smith
 
 ## Further details and extensions
 
-> To check whether the emails were sent successfully, you can check (Github) for the status before the commit, which is a green check mark when sent, a yellow dot while it's on it, and a red cross if it failed
+> To check whether the emails were sent successfully, you can check (Github) for the status icon shown left to the commit hash, which is a green check mark when sent, a yellow dot while it's on it, and a red cross if it failed
 
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/8229168/b94b8ad0-c5ce-453e-8369-76b75565c5ce)
 
