@@ -43,9 +43,6 @@ Uses [this bespoke Github action](https://github.com/fernandosmither/git-full-di
 
 [Test repo for this action](https://github.com/fernandosmither/git-full-diff-test)
 
-
-> I wrote the code as modularly and clean as possible, on a reasonable time frame. Anyone that has programmed in Python for more than one year should be more than capable of extending or editing the code
-
 # Flags
 
 Right now, these are the flags (string you add to your commit message) that will trigger sending an email.
