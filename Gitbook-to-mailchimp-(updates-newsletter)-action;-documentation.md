@@ -23,7 +23,7 @@ Developer: Fernando Smith
 
 ## Further details and extensions
 
-> To check whether the emails were sent successfully, you can check (Github) for the status icon shown left to the commit hash, which is a green check mark when sent, a yellow dot while it's on it, and a red cross if it failed
+> To check whether the emails were sent successfully, you can check (Github) for the status before the commit, which is a green check mark when sent, a yellow dot while it's on it, and a red cross if it failed
 
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/8229168/b94b8ad0-c5ce-453e-8369-76b75565c5ce)
 
@@ -46,3 +46,19 @@ Uses [this bespoke Github action](https://github.com/fernandosmither/git-full-di
 
 > I wrote the code as modularly and clean as possible, on a reasonable time frame. Anyone that has programmed in Python for more than one year should be more than capable of extending or editing the code
 
+# Flags
+
+Right now, these are the flags (string you add to your commit message) that will trigger sending an email.
+
+<table>
+<tr>
+ <td> Flag
+ <td> Template
+ <td> Recipients
+<tr>
+ <td>#PushNewsletter
+ <td>10073313
+ <td>test
+</table>
+
+> The Template id is found at the end of the MailChimp url for editing said template.
