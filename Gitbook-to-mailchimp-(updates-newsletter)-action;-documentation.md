@@ -59,3 +59,16 @@ Right now, these are the flags (string you add to your commit message) that will
 </table>
 
 > The Template id is found at the end of the MailChimp url for editing said template.
+
+# Changing the recipients
+
+Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the `MAILCHIMP_SEGMENT_ID` secret, on `GitHub > Settings > Secrets and Variables > Actions > Repository Secrets`. To change it, click on the edit (pen) icon, and type a valid MailChimp segment ID.
+
+## Getting the segment ID
+
+'Segments' is a MailChimp term. It refers to a list of users matching specified criteria.
+
+To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, or click on an existing one. 
+
+After clicking on an existing segment, the ID is right at the end of the url, after `members?id=<segment_id>&someRandomStuff`:
+![image](https://github.com/unjournal/unjournal_gitbook/assets/66154723/b61a27af-08be-474c-b93b-045ecc04dff0)
