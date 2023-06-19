@@ -68,7 +68,7 @@ Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the
 
 'Segments' is a MailChimp term. It refers to a list of users matching specified criteria.
 
-To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, or click on an existing one. 
+To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, create a new one.
 
-After clicking on an existing segment, the ID is right at the end of the url, after `members?id=<segment_id>&someRandomStuff`:
+After clicking on an existing segment, the ID is right at the end of the url. Eg: `members?id=<segment_id>&someRandomStuff`:
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/66154723/b61a27af-08be-474c-b93b-045ecc04dff0)
