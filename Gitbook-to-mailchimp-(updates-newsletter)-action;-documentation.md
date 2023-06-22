@@ -8,7 +8,7 @@ The approach is:
 
 - ATM mainly the ["Latest updates"](https://effective-giving-marketing.gitbook.io/unjournal-x-ea-and-global-priorities-research//readme-1/latest-updates) page
 
-- Push the commit (suggest/merge the change) with the #PushNewsletter flag (GUI: put this in the comment on what you are changing
+- Push the commit (suggest/merge the change) with the #PushNewsletter flag (GUI: put this in the comment when you make the suggested/merged change)
 
 -  it should send *the content of this change* in the body of a (styled) email to everyone on the Mailchimp mailing list (everyone listed in the `SEGMENT_ID` env var on the GitHub repo) 
   
@@ -23,7 +23,7 @@ Developer: Fernando Smith
 
 ## Further details and extensions
 
-> To check whether the emails were sent successfully, you can check (Github) for the status before the commit, which is a green check mark when sent, a yellow dot while it's on it, and a red cross if it failed
+> To check whether the emails were sent successfully, you can check (Github) for the status (listed to the left of the 'commit'), which is a green check mark when sent, a yellow dot while it's in process, and a red cross if it failed
 
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/8229168/b94b8ad0-c5ce-453e-8369-76b75565c5ce)
 
@@ -37,7 +37,7 @@ A bunch of content enabling this access and processing is stored in the Github r
 
 Uses [this bespoke Github action](https://github.com/fernandosmither/git-full-diff)
 
-> Composite action to get the actual text diff between two commits
+> Composite action to get the actual 'text diff' between two commits
 
 > Right now, it only supports getting the added text on modified files, without any diff tags.
 
@@ -45,7 +45,7 @@ Uses [this bespoke Github action](https://github.com/fernandosmither/git-full-di
 
 # Flags
 
-Right now, these are the flags (string you add to your commit message) that will trigger sending an email.
+Right now, these are the flags (strings you add to your commit message) that will trigger sending an email.
 
 <table>
 <tr>
@@ -62,14 +62,16 @@ Right now, these are the flags (string you add to your commit message) that will
 
 # Changing the recipients
 
-Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the `MAILCHIMP_SEGMENT_ID` secret, on `GitHub > Settings > Secrets and Variables > Actions > Repository Secrets`. To change it, click on the edit (pen) icon, and type a valid MailChimp segment ID.
+Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the `MAILCHIMP_SEGMENT_ID`, which is a "secret", found on `GitHub > Settings > Secrets and Variables > Actions > Repository Secrets`. 
+
+To change it, click on the edit (pen) icon, and type a valid MailChimp segment ID.
 
 ## Getting the segment ID
 
 'Segments' is a MailChimp term. It refers to a list of users matching specified criteria.
 
-To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, create a new one.
+To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, and create a new one.
 
-After clicking on an existing segment, the ID should be  right at the end of the url. Eg: `members?id=<segment_id>&someRandomStuff`:
+After clicking on an existing segment, the ID should be right at the end of the url. Eg: `members?id=<segment_id>&someRandomStuff`:
 
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/66154723/b61a27af-08be-474c-b93b-045ecc04dff0)
