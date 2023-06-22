@@ -62,7 +62,9 @@ Right now, these are the flags (strings you add to your commit message) that wil
 
 # Changing the recipients
 
-Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the `MAILCHIMP_SEGMENT_ID`, which is a "secret", found on `GitHub > Settings > Secrets and Variables > Actions > Repository Secrets`. 
+Whenever the `#PushNewsletter` flag is triggered, the emails will be sent to the `MAILCHIMP_SEGMENT_ID`, which is a "secret", found on `GitHub > Settings > Secrets and Variables > Actions > Repository Secrets`.
+
+[Direct link for current repo](https://github.com/unjournal/unjournal_gitbook/settings/secrets/actions)
 
 To change it, click on the edit (pen) icon, and type a valid MailChimp segment ID.
 
