@@ -74,6 +74,13 @@ To change it, click on the edit (pen) icon, and type a valid MailChimp segment I
 
 To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, and create a new one.
 
+*DR: Seems like you need to click 'segments' ... scroll down to 'Saved by you', 'regular segments' to get there*.  
+
 After clicking on an existing segment, the ID should be right at the end of the url. Eg: `members?id=<segment_id>&someRandomStuff`:
 
 ![image](https://github.com/unjournal/unjournal_gitbook/assets/66154723/b61a27af-08be-474c-b93b-045ecc04dff0)
+
+
+*DR: I get* `https://us12.admin.mailchimp.com/lists/members?id=1083513#p:1-s:25-sa:last_update_time-so:false`
+
+No ampersands, but I guess the number after `id=` and before the `#` is the one. 
