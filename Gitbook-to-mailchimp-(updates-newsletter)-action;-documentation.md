@@ -72,15 +72,87 @@ To change it, click on the edit (pen) icon, and type a valid MailChimp segment I
 
 'Segments' is a MailChimp term. It refers to a list of users matching specified criteria.
 
-To see all existing segments, you can go to `MailChimp admin panel > Audience > All contacts`. Then, you can choose a segment, and create a new one.
+To see all existing segments, you must send a request to the MailChimp segments API. An easier alternative is to just do it by running a python script. You can follow the steps below:
 
-*DR: Seems like you need to click 'segments' ... scroll down to 'Saved by you', 'regular segments' to get there*.  
+* First, install the required dependencies:
+```bash
+pip3 install mailchimp-marketing
+```
+* Then, create the environment variables
+```bash
+export MAILCHIMP_API_KEY=<'the secret api key'>
+export MAILCHIMP_API_SERVER=<'the MailChimp server'>
+```
+* Finally, save the following python code to a file, and run it.
+```python
+import os
+import mailchimp_marketing as MailchimpMarketing
+from mailchimp_marketing.api_client import ApiClientError
 
-After clicking on an existing segment, the ID should be right at the end of the url. Eg: `members?id=<segment_id>&someRandomStuff`:
+api_key = os.getenv("MAILCHIMP_API_KEY")
+api_server = os.getenv("MAILCHIMP_API_SERVER")
 
-![image](https://github.com/unjournal/unjournal_gitbook/assets/66154723/b61a27af-08be-474c-b93b-045ecc04dff0)
+try:
+    client = MailchimpMarketing.Client()
+    client.set_config({
+        "api_key": api_key,
+        "server": api_server
+    })
 
+    response = client.lists.list_segments("1864cf729e")
+    print(response)
+except ApiClientError as error:
+    print("Error: {}".format(error.text))
+```
 
-*DR: I get* `https://us12.admin.mailchimp.com/lists/members?id=1083513#p:1-s:25-sa:last_update_time-so:false`
+You should get a JSON response like the following:
+```json
+{ 'segments':
+  [
+    {
+      'id': 10529305,
+      'name': 'everyone_subscribed',
+      'member_count': 16,
+      'type': 'saved',
+      'created_at': 'a-date'
+    },
+  ]
+}
+```
 
-No ampersands, but I guess the number after `id=` and before the `#` is the one. 
+Please note that there is a hardcoded segment list. The segment list `1864cf729e` should not change, unless we change the account. If for any reason, the segment list were to change, please update this wiki entry. To get it, it's obtainable with the following Python script:
+
+```python
+import os
+import mailchimp_marketing as MailchimpMarketing
+from mailchimp_marketing.api_client import ApiClientError
+
+api_key = os.getenv("MAILCHIMP_API_KEY")
+api_server = os.getenv("MAILCHIMP_API_SERVER")
+
+try:
+    client = MailchimpMarketing.Client()
+    client.set_config({
+        "api_key": api_key,
+        "server": api_server
+    })
+
+    response = client.lists.get_all_lists()
+    print(response)
+except ApiClientError as error:
+    print("Error: {}".format(error.text))
+```
+You should get a JSON like the following:
+```json
+{
+  'lists':
+    [
+      {
+        'id': '1864cf729e',
+        'web_id': 1083513,
+        'name': 'The Unjournal'
+      },
+    ]
+}
+```
+You may realize that `web_id` corresponds to the `segment_list_id` you get on the MailChimp web UI. For some reason, MC doesn't allow the API to work using the UI ID, which means you actually have to use the `id` you just got on the json, rather than the `web_id`.
