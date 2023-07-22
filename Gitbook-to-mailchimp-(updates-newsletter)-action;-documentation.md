@@ -83,6 +83,8 @@ pip3 install mailchimp-marketing
 export MAILCHIMP_API_KEY=<'the secret api key'>
 export MAILCHIMP_API_SERVER=<'the MailChimp server'>
 ```
+DR: CHatGPT tells me that the MAILCHIMP_API_SERVER is just the thing after the dash in the API key, e.g., 'us-11'
+
 * Finally, save the following python code to a file, and run it.
 ```python
 import os
@@ -101,10 +103,12 @@ try:
 
     response = client.lists.list_segments("1864cf729e")
     print(response)
+
 except ApiClientError as error:
     print("Error: {}".format(error.text))
 ```
 
+DR: I have saved this as 1githubs/unjournal_gitbook/email_client/mailchimp_code_from_wiki.py
 You should get a JSON response like the following:
 ```json
 { 'segments':
