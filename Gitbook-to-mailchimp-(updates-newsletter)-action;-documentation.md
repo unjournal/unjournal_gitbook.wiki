@@ -108,8 +108,10 @@ except ApiClientError as error:
     print("Error: {}".format(error.text))
 ```
 
-DR: I have saved this as 1githubs/unjournal_gitbook/email_client/mailchimp_code_from_wiki.py
+DR: I have saved this as `githubs/unjournal_gitbook/email_client/mailchimp_code_from_wiki.py`
+
 You should get a JSON response like the following:
+
 ```json
 { 'segments':
   [
